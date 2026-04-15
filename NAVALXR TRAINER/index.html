@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NavalXR — Interactive naval training platform using 3D, AR, and VR technologies to explore famous Indian naval vessels." />
+  <meta name="theme-color" content="#070707" />
+  <title>NavalXR — Interactive Naval Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- NAV                                                 -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <nav id="navbar" class="navbar" aria-label="Primary navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="NavalXR Home">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,4 36,30 4,30" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <circle cx="20" cy="20" r="6" stroke="#4db8c8" stroke-width="1" fill="none" opacity="0.7"/>
+            <line x1="20" y1="4" x2="20" y2="36" stroke="#4db8c8" stroke-width="0.8" opacity="0.4"/>
+            <line x1="4" y1="20" x2="36" y2="20" stroke="#4db8c8" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="20" cy="4" r="2" fill="#c9a84c"/>
+          </svg>
+        </div>
+        <span class="logo-text">NAVALXR</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#workflow" class="nav-link">Training</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="http://localhost:3000/explore" class="nav-link">3D Fleet</a></li>
+        <li><a href="http://localhost:3000/" class="nav-link">Modules</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="nav-status" aria-label="System status: Live">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">LIVE</span>
+        </div>
+        <a href="http://localhost:3000/" class="btn btn-nav" id="nav-cta">Access System</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile" role="menu" aria-hidden="true">
+      <a href="#hero" class="nav-mobile-link">Home</a>
+      <a href="#workflow" class="nav-mobile-link">Training</a>
+      <a href="#about" class="nav-mobile-link">About</a>
+      <a href="http://localhost:3000/explore" class="nav-mobile-link">3D Fleet</a>
+      <a href="http://localhost:3000/" class="nav-mobile-link">Modules</a>
+      <a href="http://localhost:3000/" class="btn btn-primary mobile-btn">Access System</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 1 — HERO                                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="hero" class="section section-hero" aria-labelledby="hero-headline">
+    <!-- Background Video -->
+    <video id="heroVideoBg" class="hero-bg-video" autoplay loop muted playsinline>
+      <source src="12922312_3840_2160_30fps.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Hero content -->
+    <div class="hero-content" role="main">
+      <div class="hero-eyebrow reveal-up">
+        <span class="eyebrow-tag" aria-label="Status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Interactive Naval Training
+        </span>
+        <span class="divider-line" aria-hidden="true"></span>
+        <span class="eyebrow-sub">3D, AR & VR Exploration</span>
+      </div>
+
+      <h1 id="hero-headline" class="hero-headline reveal-up delay-1">
+        <span class="headline-line">Immersive Naval</span>
+        <span class="headline-line accent-line">Education.</span>
+      </h1>
+
+      <p class="hero-sub reveal-up delay-2">
+        Explore famous Indian naval vessels like INS Vikrant, INS Kolkata, and INS Kursura.<br class="br-desktop"/>
+        Learn ship systems and practice mission-based training scenarios directly in your browser.
+      </p>
+
+      <div class="hero-ctas reveal-up delay-3">
+        <a href="http://localhost:3000/explore" class="btn btn-primary" id="hero-primary-cta">
+          <span>Explore 3D Models</span>
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#workflow" class="btn btn-secondary" id="hero-secondary-cta">
+          <span>Start Training</span>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 2 — WORKFLOW                                -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="workflow" class="section section-workflow" aria-labelledby="workflow-headline">
+    <div class="workflow-bg" aria-hidden="true">
+      <div class="wf-grid"></div>
+      <div class="wf-glow-left"></div>
+      <div class="wf-glow-right"></div>
+      <div class="sonar-pulse" aria-hidden="true"></div>
+    </div>
+
+    <div class="workflow-container">
+      <header class="section-header reveal-up">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>TRAINING MODULES</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+        </div>
+        <h2 id="workflow-headline" class="section-title">Interactive Education Flow</h2>
+        <p class="section-sub">Experience immersive learning through guided exploration, system understanding, and practical mission scenarios.</p>
+      </header>
+
+      <!-- Ship route path -->
+      <div class="voyage-track reveal-fade" aria-label="Operational workflow steps">
+        <!-- Route SVG connecting line -->
+        <div class="route-connector" aria-hidden="true">
+          <svg class="route-svg" viewBox="0 0 1200 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="route-base-line" d="M 100,80 C 200,80 250,40 320,40 C 390,40 410,120 480,120 C 550,120 570,40 640,40 C 710,40 730,120 800,120 C 870,120 890,40 960,40 C 1030,40 1050,80 1100,80" stroke="#1a3a5c" stroke-width="2" stroke-dasharray="6 4"/>
+            <path class="route-glow-line" d="M 100,80 C 200,80 250,40 320,40 C 390,40 410,120 480,120 C 550,120 570,40 640,40 C 710,40 730,120 800,120 C 870,120 890,40 960,40 C 1030,40 1050,80 1100,80" stroke="#4db8c8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.5"/>
+            <circle class="ship-dot" cx="100" cy="80" r="5" fill="#c9a84c"/>
+          </svg>
+        </div>
+
+        <!-- Workflow steps -->
+        <div class="voyage-steps">
+
+          <!-- Step 1 -->
+          <article class="voyage-step step-top reveal-step" style="--step-delay:0.1s" data-step="01">
+            <div class="step-node" aria-hidden="true">
+              <div class="node-ring"></div>
+              <div class="node-core">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#4db8c8" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M2 17l10 5 10-5" stroke="#4db8c8" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M2 12l10 5 10-5" stroke="#4db8c8" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="step-connector-vert" aria-hidden="true"></div>
+            <div class="step-card">
+              <div class="step-card-header">
+                <span class="step-num">01</span>
+                <span class="step-badge">EXPLORE</span>
+              </div>
+              <h3 class="step-title">3D Ship Models</h3>
+              <p class="step-desc">Interactive 360-degree viewing of massive vessels including INS Vikrant, INS Kolkata, and INS Kursura. Rotate, pan, and zoom into structural features.</p>
+              <div class="step-indicators" aria-hidden="true">
+                <span class="indicator-item">Exterior</span>
+                <span class="indicator-item">Structure</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="voyage-step step-bottom reveal-step" style="--step-delay:0.2s" data-step="02">
+            <div class="step-card">
+              <div class="step-card-header">
+                <span class="step-num">02</span>
+                <span class="step-badge">LEARN</span>
+              </div>
+              <h3 class="step-title">Internal Compartments</h3>
+              <p class="step-desc">Dive beneath the deck to explore critical ship systems, components, and machinery. Technical blueprints and detailed part breakdowns guide your learning.</p>
+              <div class="step-indicators" aria-hidden="true">
+                <span class="indicator-item">Machinery</span>
+                <span class="indicator-item">Systems</span>
+              </div>
+            </div>
+            <div class="step-connector-vert" aria-hidden="true"></div>
+            <div class="step-node" aria-hidden="true">
+              <div class="node-ring"></div>
+              <div class="node-core">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" stroke="#4db8c8" stroke-width="1.5"/>
+                  <path d="M21 21l-4.35-4.35" stroke="#4db8c8" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M8 11h6M11 8v6" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="voyage-step step-top reveal-step" style="--step-delay:0.3s" data-step="03">
+            <div class="step-node" aria-hidden="true">
+              <div class="node-ring"></div>
+              <div class="node-core">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#4db8c8" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M9 12l2 2 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="step-connector-vert" aria-hidden="true"></div>
+            <div class="step-card">
+              <div class="step-card-header">
+                <span class="step-num">03</span>
+                <span class="step-badge">PRACTICE</span>
+              </div>
+              <h3 class="step-title">Emergency Response</h3>
+              <p class="step-desc">Test your readiness in simulated high-pressure situations such as emergency fire response and damage control drills within the VR environment.</p>
+              <div class="step-indicators" aria-hidden="true">
+                <span class="indicator-item">Fire Drill</span>
+                <span class="indicator-item">Safety</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="voyage-step step-bottom reveal-step" style="--step-delay:0.4s" data-step="04">
+            <div class="step-card">
+              <div class="step-card-header">
+                <span class="step-num">04</span>
+                <span class="step-badge">ACTION</span>
+              </div>
+              <h3 class="step-title">Equipment Inspection</h3>
+              <p class="step-desc">Interact with complex onboard machinery to perform maintenance checks. Follow standard operational procedures and report real-time inspection results.</p>
+              <div class="step-indicators" aria-hidden="true">
+                <span class="indicator-item">Maintenance</span>
+                <span class="indicator-item">Checklist</span>
+              </div>
+            </div>
+            <div class="step-connector-vert" aria-hidden="true"></div>
+            <div class="step-node" aria-hidden="true">
+              <div class="node-ring"></div>
+              <div class="node-core">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 2L11 13" stroke="#4db8c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="#4db8c8" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /voyage-steps -->
+
+        <!-- Mobile linear steps -->
+        <div class="voyage-mobile" aria-label="Operational workflow steps (mobile)">
+          <div class="mobile-route-line" aria-hidden="true"></div>
+          <div class="mobile-step">
+            <div class="ms-node" aria-hidden="true"><span>01</span></div>
+            <div class="ms-card"><h3>3D Ship Models</h3><p>Interactive 360-degree viewing of massive vessels including INS Vikrant, INS Kolkata, and INS Kursura.</p></div>
+          </div>
+          <div class="mobile-step">
+            <div class="ms-node" aria-hidden="true"><span>02</span></div>
+            <div class="ms-card"><h3>Internal Compartments</h3><p>Dive beneath the deck to explore critical ship systems, components, and machinery.</p></div>
+          </div>
+          <div class="mobile-step">
+            <div class="ms-node" aria-hidden="true"><span>03</span></div>
+            <div class="ms-card"><h3>Emergency Response</h3><p>Test your readiness in simulated high-pressure situations such as emergency fire response.</p></div>
+          </div>
+          <div class="mobile-step">
+            <div class="ms-node" aria-hidden="true"><span>04</span></div>
+            <div class="ms-card"><h3>Equipment Inspection</h3><p>Interact with complex onboard machinery to perform maintenance checks via standard procedures.</p></div>
+          </div>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 3 — ABOUT                                   -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="about" class="section section-about" aria-labelledby="about-headline">
+    <!-- Background image with parallax -->
+    <div class="about-bg" id="aboutBg" aria-hidden="true">
+      <div class="about-bg-img"></div>
+      <div class="about-overlay-gradient"></div>
+      <div class="about-overlay-vignette"></div>
+    </div>
+
+    <!-- Atmospheric particles -->
+    <div class="about-atmosphere" aria-hidden="true">
+      <div class="about-mist about-mist-1"></div>
+      <div class="about-mist about-mist-2"></div>
+    </div>
+
+    <div class="about-container">
+      <div class="about-grid">
+
+        <!-- Left column — text -->
+        <div class="about-text-col">
+          <div class="section-eyebrow reveal-up">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>ABOUT NAVAL TRAINING</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <h2 id="about-headline" class="section-title reveal-up delay-1">
+            Immersive Education<br/>For Naval Enthusiasts.
+          </h2>
+
+          <p class="about-para reveal-up delay-2">
+            Our platform aims to make naval education more interactive, engaging, and realistic. We bridge the gap between traditional learning and modern immersive technology, delivering 3D visualization directly in the browser.
+          </p>
+
+          <!-- Mission & Values -->
+          <div class="about-values reveal-up delay-2">
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#c9a84c" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="value-text">
+                <h3 class="value-title">Immersive 3D Exploration</h3>
+                <p>Detailed models and cutaways allow students to visualize scale and mechanics like never before.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="#c9a84c" stroke-width="1.5"/>
+                  <path d="M12 6v6l4 2" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="value-text">
+                <h3 class="value-title">Realistic Training Scenarios</h3>
+                <p>Gamified mission-based modules ensure procedures are fully understood through active practice.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="9" cy="7" r="4" stroke="#c9a84c" stroke-width="1.5"/>
+                  <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="value-text">
+                <h3 class="value-title">Accessible Anywhere</h3>
+                <p>AR/VR tech delivered directly in the browser across both desktop and mobile networks.</p>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- Right column — decorative panel -->
+        <div class="about-visual-col reveal-up delay-2" aria-hidden="true">
+          <div class="about-panel">
+            <div class="panel-header">
+              <span class="panel-dot"></span>
+              <span class="panel-dot"></span>
+              <span class="panel-dot"></span>
+              <span class="panel-title">NAVAL INTELLIGENCE SYSTEM</span>
+            </div>
+            <div class="panel-radar">
+              <div class="radar-base">
+                <div class="radar-circle r1"></div>
+                <div class="radar-circle r2"></div>
+                <div class="radar-circle r3"></div>
+                <div class="radar-sweep"></div>
+                <div class="radar-blip b1"></div>
+                <div class="radar-blip b2"></div>
+                <div class="radar-blip b3"></div>
+                <div class="radar-crosshair"></div>
+              </div>
+            </div>
+            <div class="panel-rows">
+              <div class="panel-row">
+                <span class="pr-label">SYSTEM</span>
+                <span class="pr-value green">● ONLINE</span>
+              </div>
+              <div class="panel-row">
+                <span class="pr-label">MODULE</span>
+                <span class="pr-value">FIRE DRILL</span>
+              </div>
+              <div class="panel-row">
+                <span class="pr-label">VESSEL</span>
+                <span class="pr-value">INS VIKRANT</span>
+              </div>
+              <div class="panel-row">
+                <span class="pr-label">PROGRESS</span>
+                <span class="pr-value amber">◆ 85% COMPLETED</span>
+              </div>
+              <div class="panel-row">
+                <span class="pr-label">RUNTIME</span>
+                <span class="pr-value" id="lastSync">--:--:-- UTC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /about-grid -->
+    </div>
+
+    <!-- Footer bar -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <span class="footer-logo">NAVALXR</span>
+        <span class="footer-copy">© 2026 NavalXR Systems. Serving India's Maritime Defense.</span>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Security</a>
+          <a href="#">Compliance</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
